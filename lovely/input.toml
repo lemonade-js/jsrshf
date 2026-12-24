@@ -31,9 +31,10 @@ jsrshf.mouse.down = love.mouse.isDown(1) and not jsrshf.mouse._wasDown
 jsrshf.mouse.up = not love.mouse.isDown(1) and jsrshf.mouse._wasDown
 jsrshf.mouse._wasDown = love.mouse.isDown(1)
 
-jsrshf.outlineRect = jsrshf.outlineRect or function(x, y, w, h)
+jsrshf.outlineRect = jsrshf.outlineRect or function(x, y, w, h, outlineThickness)
+    outlineThickness = outlineThickness or 1
     color('black')
-    love.graphics.rectangle('fill', x - 1, y - 1, w + 2, h + 2)
+    love.graphics.rectangle('fill', x - outlineThickness, y - outlineThickness, w + outlineThickness * 2, h + outlineThickness * 2)
     color('white')
     love.graphics.rectangle('fill', x, y, w, h)
 end
